@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios JS</title>
+</head>
+<body>
+
+<h2>1. Sumatoria</h2>
+<input type="number" id="num1">
+<button onclick="suma()">Calcular</button>
+<div id="res1"></div>
+
+<hr>
+
+<h2>2. Factorial</h2>
+<input type="number" id="num2">
+<button onclick="factorial()">Calcular</button>
+<div id="res2"></div>
+
+<hr>
+
+<h2>3. Reto</h2>
+<input type="text" id="num3">
+<button onclick="reto()">Resolver</button>
+<div id="res3"></div>
+
+<script>
+
+// SUMATORIA
+function suma(){
+    let n = parseInt(document.getElementById("num1").value);
+    let total = 0;
+
+    for(let i=1; i<=n; i++){
+        total += i;
+    }
+
+    document.getElementById("res1").innerHTML = "Suma: " + total;
+}
+
+// FACTORIAL
+function factorial(){
+    let n = parseInt(document.getElementById("num2").value);
+    let fact = 1;
+
+    for(let i=1; i<=n; i++){
+        fact *= i;
+    }
+
+    document.getElementById("res2").innerHTML = "Factorial: " + fact;
+}
+
+// RETO CON VALIDACION
+function reto(){
+    let valor = document.getElementById("num3").value;
+    
+    if(isNaN(valor) || valor <= 0){
+        document.getElementById("res3").innerHTML = "Error: número inválido";
+        return;
+    }
+
+    let n = parseInt(valor);
+    let suma = 0;
+    let lista = "";
+
+    for(let i=1; i<=n; i++){
+        lista += i + " ";
+        suma += i;
+    }
+
+    let tipo = (n % 2 == 0) ? "Par" : "Impar";
+
+    document.getElementById("res3").innerHTML =
+        "Números: " + lista + "<br>" +
+        "Suma: " + suma + "<br>" +
+        "Es: " + tipo;
+}
+
+</script>
+
+</body>
+</html>
